@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>졸업생 표창 대상자 추천 명단 취합기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><i></i>브라우저 안에서만 처리 · 파일이 서버로 전송되지 않습니다</span>
+    <h1>졸업생 표창 대상자<br>추천 명단 취합기</h1>
+    <p>학교별로 제출된 엑셀 서식을 한 번에 올리면, 예시 자료를 걸러내고 하나의 명단으로 합쳐 드립니다. 졸업식 날짜·요일 등 입력 오류는 자동으로 검증합니다.</p>
+    <div class="steps">
+      <div class="step"><b>1</b>엑셀 파일 업로드</div>
+      <div class="step"><b>2</b>접수 현황 · 검증 확인</div>
+      <div class="step"><b>3</b>통합 엑셀 다운로드</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card drop" id="drop">
+    <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+    <h2>제출받은 엑셀 파일을 여기에 끌어다 놓으세요</h2>
+    <p>여러 파일을 한꺼번에 선택할 수 있습니다 (.xlsx)</p>
+    <button class="pick" type="button">파일 선택</button>
+    <small>예시 자료(OO초등학교, OO중학교 등)와 &lsquo;예시&rsquo; 시트는 자동으로 제외됩니다</small>
+    <div class="busy" id="busy">파일을 분석하는 중…</div>
+    <input type="file" id="file" accept=".xlsx,.xlsm" multiple hidden>
+  </section>
+
+  <section id="results">
+    <div class="card toolbar">
+      <div>
+        <h3>취합 결과</h3>
+        <div class="sub" id="tbSub"></div>
+      </div>
+      <div class="btns">
+        <button class="btn" id="btnFixWd" hidden>요일 오류 일괄 수정</button>
+        <button class="btn" id="btnReset">처음부터 다시</button>
+        <button class="btn primary" id="btnDl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>통합 엑셀 다운로드</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="card dist" id="dist"></div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-p="p1">접수 현황<em id="n1"></em></button>
+      <button class="tab" data-p="p2">검증 결과<em id="n2"></em></button>
+      <button class="tab" data-p="p3">취합 명단<em id="n3"></em></button>
+    </div>
+
+    <div class="card pane on" id="p1"></div>
+    <div class="card pane" id="p2"></div>
+    <div class="card pane" id="p3"></div>
+  </section>
+</main>
+<footer>다운로드한 엑셀에는 &lsquo;취합명단&rsquo;, &lsquo;접수현황&rsquo;, &lsquo;검증결과&rsquo; 시트가 포함됩니다.</footer>
+
+<script src="lib/exceljs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
